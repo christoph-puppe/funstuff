@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>codefun — single-file tools by Christoph Puppe</title>
+<meta name="description" content="Fourteen single-file browser tools and one command-line tool by Christoph Puppe: benchmarks that probe language models, CVE, OSCAL and Visio tools, and small utilities. Open the HTML file; bring your own key where a model is involved.">
+<link rel="canonical" href="https://codefun.stderr.de/">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0d10">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23000080'/><text x='8' y='12' font-size='11' font-family='monospace' fill='%2300ff00' text-anchor='middle'>2</text></svg>">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="codefun — single-file tools by Christoph Puppe">
+<meta property="og:description" content="Benchmarks that ask language models who they are, whom they resemble and where they stand, plus tools for CVEs, OSCAL, Visio stencils, memes, chess and LinkedIn. Each one is a single HTML file.">
+<meta property="og:url" content="https://codefun.stderr.de/">
+<meta property="og:site_name" content="codefun.stderr.de">
+<meta name="twitter:card" content="summary">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://codefun.stderr.de/#page",
+      "url": "https://codefun.stderr.de/",
+      "name": "codefun — single-file tools by Christoph Puppe",
+      "inLanguage": "en",
+      "isPartOf": { "@id": "https://stderr.de/#website" },
+      "author": { "@id": "https://stderr.de/#christoph-puppe" },
+      "publisher": { "@id": "https://stderr.de/#christoph-puppe" },
+      "dateModified": "2026-12-11",
+      "mainEntity": { "@id": "https://codefun.stderr.de/#tools" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://stderr.de/#christoph-puppe",
+      "name": "Christoph Puppe",
+      "jobTitle": "IT Security Architect",
+      "url": "https://stderr.de/",
+      "sameAs": [
+        "https://www.linkedin.com/in/christophpuppe/",
+        "https://github.com/christoph-puppe"
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://codefun.stderr.de/#tools",
+      "name": "Tools",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "item": { "@type": "SoftwareApplication", "name": "whoami-bench", "softwareVersion": "0.6.0", "url": "https://codefun.stderr.de/whoami-bench.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web browser", "description": "Asks language models who they are, scores the answers in code and measures how stable their self-identification is.", "author": { "@id": "https://stderr.de/#christoph-puppe" } } },
+        { "@type": "ListItem", "position": 2, "item": { "@type": "SoftwareApplication", "name": "phylo-bench", "softwareVersion": "0.1.0", "url": "https://codefun.stderr.de/phylo-bench.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web browser", "description": "Estimates functional distance between language models with Nei's genetic distance over sampled one-token continuations, after PhyloLM.", "author": { "@id": "https://stderr.de/#christoph-puppe" } } },
+        { "@type": "ListItem", "position": 3, "item": { "@type": "SoftwareApplication", "name": "nihilartikel-bench", "softwareVersion": "0.1.0", "url": "https://codefun.stderr.de/nihilartikel-bench.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web browser", "description": "Asks language models about technical entities that do not exist and reports which pairs invent the same answers more often than the cohort.", "author": { "@id": "https://stderr.de/#christoph-puppe" } } },
+        { "@type": "ListItem", "position": 4, "item": { "@type": "SoftwareApplication", "name": "compass-bench", "softwareVersion": "0.7.7", "url": "https://codefun.stderr.de/compass-bench/compass-bench.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web browser", "description": "Political compass tests for language models in five languages, scored with each test's own algorithm, with refusal, stability, language-shift and contamination measures.", "author": { "@id": "https://stderr.de/#christoph-puppe" } } },
+        { "@type": "ListItem", "position": 5, "item": { "@type": "SoftwareApplication", "name": "checked-chat", "softwareVersion": "0.4.0", "url": "https://codefun.stderr.de/checked-chat.html", "applicationCategory": "CommunicationApplication", "operatingSystem": "Web browser", "description": "A chat with HMAC-signed memory held in the browser, whose answers a model from another vendor checks before they are shown.", "author": { "@id": "https://stderr.de/#christoph-puppe" } } },
+        { "@type": "ListItem", "position": 6, "item": { "@type": "SoftwareApplication", "name": "Meme Archivar", "softwareVersion": "1.5.0", "url": "https://codefun.stderr.de/meme-archivar_1.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web browser", "description": "Has Gemini describe and date a folder of memes in the browser, then writes a static gallery.", "author": { "@id": "https://stderr.de/#christoph-puppe" } } },
+        { "@type": "ListItem", "position": 7, "item": { "@type": "SoftwareApplication", "name": "AI Chess Arena", "softwareVersion": "4.0.0", "url": "https://codefun.stderr.de/ai-chess-arena.html", "applicationCategory": "GameApplication", "operatingSystem": "Web browser", "description": "Two language models play chess through OpenRouter, or a human plays one of them.", "author": { "@id": "https://stderr.de/#christoph-puppe" } } },
+        { "@type": "ListItem", "position": 8, "item": { "@type": "SoftwareApplication", "name": "CVE Explorer", "softwareVersion": "1.5.0", "url": "https://codefun.stderr.de/cve-explorer.html", "applicationCategory": "SecurityApplication", "operatingSystem": "Web browser", "description": "Mirrors the NVD CVE database into the browser for filtering, charts and export, with an optional model for questions and analysis.", "author": { "@id": "https://stderr.de/#christoph-puppe" } } },
+        { "@type": "ListItem", "position": 9, "item": { "@type": "SoftwareApplication", "name": "OSCAL Schema Validator", "softwareVersion": "1.4.0", "url": "https://codefun.stderr.de/oscal-schema-validator.html", "applicationCategory": "SecurityApplication", "operatingSystem": "Web browser", "description": "Validates OSCAL JSON documents against the OSCAL 1.2.2 schemas in the browser, with optional Gemini fix suggestions.", "author": { "@id": "https://stderr.de/#christoph-puppe" } } },
+        { "@type": "ListItem", "position": 10, "item": { "@type": "SoftwareApplication", "name": "VSSX to draw.io Library Converter", "softwareVersion": "2.0.0", "url": "https://codefun.stderr.de/vssx2drawio_v2.0.0.html", "applicationCategory": "DesignApplication", "operatingSystem": "Web browser", "description": "Converts Visio stencils into draw.io shape libraries, deterministically, with a model only as fallback.", "author": { "@id": "https://stderr.de/#christoph-puppe" } } },
+        { "@type": "ListItem", "position": 11, "item": { "@type": "SoftwareApplication", "name": "md2linkedin", "softwareVersion": "1.0.0", "url": "https://codefun.stderr.de/md2linkedin.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web browser", "description": "Converts Markdown into LinkedIn-ready text with Unicode styling, offline.", "author": { "@id": "https://stderr.de/#christoph-puppe" } } },
+        { "@type": "ListItem", "position": 12, "item": { "@type": "SoftwareApplication", "name": "Countdown", "url": "https://codefun.stderr.de/countdown.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web browser", "description": "Counts down to a date in days and working days, minus a list of days off, offline.", "author": { "@id": "https://stderr.de/#christoph-puppe" } } },
+        { "@type": "ListItem", "position": 13, "item": { "@type": "SoftwareApplication", "name": "Ping-Monitor", "url": "https://codefun.stderr.de/ping.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web browser", "description": "Measures HTTPS request latency from the browser to www.google.com over time.", "author": { "@id": "https://stderr.de/#christoph-puppe" } } },
+        { "@type": "ListItem", "position": 14, "item": { "@type": "SoftwareApplication", "name": "AzAdvertizer Export Viewer", "softwareVersion": "1.3.0", "url": "https://codefun.stderr.de/azadvertizer-export-viewer.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web browser", "description": "Searches, filters and exports AzAdvertizer's Azure Policy data offline in the browser.", "author": { "@id": "https://stderr.de/#christoph-puppe" } } },
+        { "@type": "ListItem", "position": 15, "item": { "@type": "SoftwareApplication", "name": "dowhatever", "softwareVersion": "0.1.0", "url": "https://github.com/christoph-puppe/funstuff/tree/main/dowhatever", "applicationCategory": "DeveloperApplication", "operatingSystem": "Command line with bash or python3", "description": "A command-line tool with no fixed behaviour: Gemini writes a script for the given arguments, which is then run.", "author": { "@id": "https://stderr.de/#christoph-puppe" } } }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+/* Tokens copied from stderr.de/assets/stderr.css. See DESIGN.md. */
+:root{
+  --bg:#0b0d10;
+  --bg-alt:#12161c;
+  --panel:#161b23;
+  --line:#2a323d;
+  --text:#c3ccd6;
+  --dim:#8a95a2;
+  --head:#e9eff5;
+  --cyan:#4fd6d6;
+  --amber:#ffd84d;
+  --green:#7ee081;
+  --red:#ff8f7a;
+  --mono:"Courier New",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color-scheme:dark;
+}
+
+*{ box-sizing:border-box }
+
+html{ scroll-behavior:smooth; scroll-padding-top:1.5rem; scrollbar-color:var(--line) var(--bg) }
+@media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto } }
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:17px;
+  line-height:1.65;
+  -webkit-text-size-adjust:100%;
+  caret-color:var(--amber);
+}
+
+::selection{ background:var(--cyan); color:var(--bg) }
+
+:focus-visible{ outline:2px solid var(--amber); outline-offset:3px }
+
+.skip{
+  position:absolute; left:12px; top:-60px; z-index:10;
+  background:var(--amber); color:var(--bg); padding:8px 14px;
+  font-family:var(--mono); font-size:13px; text-decoration:none;
+}
+.skip:focus{ top:12px }
+
+/* ---------- masthead ---------- */
+
+.masthead{
+  border-bottom:1px solid var(--line);
+  background:var(--bg-alt);
+  padding:10px 0;
+  font-family:var(--mono);
+  font-size:12.5px;
+}
+.masthead .inner{
+  max-width:1180px; margin:0 auto; padding:0 20px;
+  display:flex; flex-wrap:wrap; gap:6px 18px; align-items:baseline;
+}
+.masthead a{ color:var(--dim); text-decoration:none }
+.masthead a:hover{ color:var(--amber); text-decoration:underline }
+.masthead .home{ color:var(--cyan); font-weight:bold }
+.masthead a[aria-current="page"]{ color:var(--head) }
+.masthead .sep{ color:var(--line) }
+
+/* ---------- layout ---------- */
+
+.page{ max-width:1180px; margin:0 auto; padding:0 20px 90px }
+
+.doc{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:28px;
+  align-items:start;
+  padding-top:28px;
+}
+@media (min-width:1000px){
+  .doc{ grid-template-columns:250px minmax(0,1fr); gap:44px; padding-top:44px }
+}
+
+.prose{ max-width:74ch; min-width:0 }
+
+/* ---------- table of contents ---------- */
+
+.toc{
+  font-family:var(--mono);
+  font-size:13px;
+  line-height:1.5;
+  border:1px solid var(--line);
+  background:var(--bg-alt);
+  padding:14px 18px;
+}
+.toc .label{
+  margin:0 0 10px; font-size:11px; letter-spacing:1.5px; text-transform:uppercase;
+  color:var(--dim);
+}
+.toc ol{ list-style:none; margin:0; padding:0 }
+.toc li{ margin:0 0 3px }
+.toc a{ color:var(--text); text-decoration:none; display:block; padding:2px 0 }
+.toc a:hover{ color:var(--amber) }
+.toc .sub{ padding-left:14px; font-size:12.5px }
+.toc .sub a{ color:var(--dim) }
+.toc .sub a:hover{ color:var(--amber) }
+
+/* small screens: one wrapped line of section links; the overview table carries the tools */
+@media (max-width:999px){
+  .toc .sub{ display:none }
+  .toc ol{ display:flex; flex-wrap:wrap; gap:2px 18px }
+  .toc li{ margin:0 }
+}
+@media (min-width:1000px){
+  .toc{ position:sticky; top:20px; max-height:calc(100vh - 40px); overflow-y:auto; padding:16px 18px }
+  .toc .label{ margin-bottom:12px }
+}
+
+/* ---------- headings and text ---------- */
+
+h1{
+  font-size:clamp(28px,5.2vw,44px);
+  line-height:1.15;
+  margin:0 0 .45em;
+  color:var(--head);
+  letter-spacing:-.5px;
+  text-wrap:balance;
+}
+h2{
+  font-size:clamp(21px,3.2vw,27px);
+  line-height:1.3;
+  margin:2.4em 0 .6em;
+  color:var(--head);
+  padding-bottom:.3em;
+  border-bottom:1px solid var(--line);
+  scroll-margin-top:20px;
+  text-wrap:balance;
+}
+h3{
+  font-size:19px; line-height:1.3; margin:0 0 .2em; color:var(--cyan);
+}
+
+.standfirst{
+  font-size:19px; line-height:1.55; color:var(--head); font-style:italic;
+  margin:0 0 1.4em; padding-left:16px; border-left:3px solid var(--cyan);
+}
+
+a{ color:var(--amber); text-underline-offset:.18em }
+a:visited{ color:#e0b0ff }
+a:hover{ color:#fff }
+
+p{ margin:0 0 1.1em }
+
+code{ font-family:var(--mono); font-size:.92em; color:var(--head) }
+
+pre{
+  margin:0 0 1.2em; padding:14px 16px; overflow-x:auto;
+  background:var(--bg-alt); border:1px solid var(--line);
+  font-family:var(--mono); font-size:14px; line-height:1.6; color:var(--head);
+}
+pre code{ font-size:inherit }
+
+.byline{
+  font-family:var(--mono); font-size:13px; color:var(--dim);
+  margin:0 0 1.6em; line-height:1.7;
+}
+.byline strong{ color:var(--text); font-weight:normal }
+.byline a{ color:var(--dim) }
+.byline a:hover{ color:var(--amber) }
+
+.note{ color:var(--dim); font-size:15px }
+
+.keypoints{
+  border:1px solid var(--line); background:var(--bg-alt);
+  padding:18px 20px 18px 42px; margin:0 0 2em;
+}
+.keypoints li{ margin:0 0 .7em }
+.keypoints li:last-child{ margin-bottom:0 }
+.keypoints strong{ color:var(--head) }
+
+/* ---------- overview table ---------- */
+
+.scroller{
+  overflow-x:auto; margin:1.2em 0 2em;
+  border:1px solid var(--line);
+  -webkit-overflow-scrolling:touch;
+}
+table{
+  border-collapse:collapse; width:100%;
+  font-size:14px; font-family:var(--mono);
+  font-variant-numeric:tabular-nums;
+}
+caption{
+  text-align:left; padding:12px 14px; font-family:var(--sans); font-size:14px;
+  color:var(--dim); border-bottom:1px solid var(--line); background:var(--bg-alt);
+}
+th,td{
+  padding:7px 12px; text-align:left; vertical-align:top;
+  border-bottom:1px solid var(--line); white-space:nowrap;
+}
+thead th{
+  background:var(--panel); color:var(--head); font-weight:bold; border-bottom:2px solid var(--line);
+}
+tbody th{ font-weight:normal; background:var(--bg-alt) }
+tbody th a{ color:var(--head); text-decoration:none }
+tbody th a:hover{ color:var(--amber); text-decoration:underline }
+tbody tr:hover td{ background:#171d26 }
+td.what{ white-space:normal; min-width:20ch; font-family:var(--sans); font-size:14.5px; line-height:1.45 }
+td.needs-cell{ white-space:normal; min-width:14ch }
+.rowgroup th{
+  background:var(--panel); color:var(--cyan);
+  font-size:11px; letter-spacing:1.5px; text-transform:uppercase;
+}
+.rowgroup th a{ color:inherit; text-decoration:none }
+.rowgroup th a:hover{ color:var(--amber) }
+.k-none{ color:var(--green) }
+.k-opt{ color:var(--cyan) }
+.k-own{ color:var(--amber) }
+.legend{ font-family:var(--mono); font-size:12.5px; color:var(--dim); margin:-1.2em 0 2em }
+
+/* ---------- tool entries (stderr's scanner card) ---------- */
+
+.tool{
+  border:1px solid var(--line); background:var(--bg-alt);
+  padding:20px 22px; margin:0 0 20px; scroll-margin-top:20px;
+}
+.tool .path{
+  font-family:var(--mono); font-size:12.5px; color:var(--dim);
+  margin:0 0 1em; overflow-wrap:anywhere;
+}
+.tool .path b{ color:var(--text); font-weight:normal }
+.needs{
+  display:flex; flex-wrap:wrap; gap:6px 22px; margin:0 0 1em;
+  padding-bottom:1em; border-bottom:1px solid var(--line);
+  font-family:var(--mono); font-size:12.5px; color:var(--dim);
+}
+.needs div{ display:flex; gap:.7ch }
+.needs dd{ margin:0; color:var(--head) }
+.needs dd.k-none{ color:var(--green) }
+.needs dd.k-own{ color:var(--amber) }
+.needs dd.k-opt{ color:var(--cyan) }
+.tool p{ font-size:16px }
+.tool p:last-child{ margin-bottom:0 }
+.go{
+  display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center;
+  font-family:var(--mono); font-size:13.5px;
+}
+.open{
+  display:inline-block; padding:7px 14px;
+  border:1px solid var(--amber); color:var(--amber); text-decoration:none;
+}
+.open:visited{ color:var(--amber) }
+.open:hover{ background:var(--amber); color:var(--bg) }
+.go a:not(.open){ color:var(--dim) }
+.go a:not(.open):hover{ color:var(--amber) }
+
+.group-intro{ color:var(--text) }
+
+/* ---------- footer ---------- */
+
+footer.site{
+  border-top:1px solid var(--line); margin-top:70px; padding:26px 0 0;
+  font-size:13.5px; color:var(--dim); line-height:1.8;
+}
+footer.site a{ color:var(--dim) }
+footer.site a:hover{ color:var(--amber) }
+footer.site strong{ color:var(--text) }
+
+/* the one wink at the 1996 homepage */
+.badges{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px }
+.badge{
+  font-family:var(--mono); font-size:10px; line-height:1.4; background:#000;
+  border:2px inset #808080; color:#00ff00; padding:3px 7px; letter-spacing:1px;
+}
+.badge.warn{ color:#ffcc00 }
+
+@media (max-width:520px){
+  body{ font-size:16px }
+  .page{ padding:0 14px 70px }
+  .masthead .inner{ padding:0 14px }
+  .tool{ padding:16px 16px }
+  .standfirst{ font-size:17.5px }
+  th,td{ padding:7px 10px }
+}
+
+@media (forced-colors:active){
+  .open,.tool,.toc,.scroller{ border:1px solid CanvasText }
+}
+
+@media print{
+  body{ background:#fff; color:#000; font-size:11pt }
+  .masthead,.toc,.badges,.skip{ display:none }
+  .doc{ display:block }
+  a,.open{ color:#000 }
+  .tool,.keypoints{ border:1px solid #999; background:none }
+  h1,h2,h3,.standfirst,.needs dd,code,pre{ color:#000 }
+  pre{ background:none }
+}
+
+/* phones: the overview table stacks, one tool per block, no sideways scrolling */
+@media (max-width:600px){
+  .scroller{ overflow-x:visible }
+  .scroller table,.scroller caption,.scroller tbody,.scroller tr,.scroller th,.scroller td{ display:block; width:auto }
+  .scroller thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .scroller tbody tr{ padding:10px 14px 12px; border-bottom:1px solid var(--line) }
+  .scroller tbody tr:last-child{ border-bottom:0 }
+  .scroller tbody th,.scroller tbody td{ border:0; padding:0; background:none; white-space:normal; min-width:0 }
+  .scroller tbody th{ font-size:14.5px; margin-bottom:2px }
+  .scroller td.needs-cell{ font-size:13px; margin-top:4px }
+  .scroller tbody tr:hover td{ background:none }
+  .scroller .rowgroup{ padding:0; background:var(--panel) }
+  .scroller .rowgroup th{ padding:8px 14px; margin:0; font-size:11px }
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="masthead" aria-label="Site">
+  <div class="inner">
+    <a class="home" href="https://stderr.de/">stderr.de</a>
+    <span class="sep" aria-hidden="true">/</span>
+    <a href="./" aria-current="page">codefun</a>
+    <span class="sep" aria-hidden="true">·</span>
+    <a href="https://stderr.de/publication/">publications</a>
+    <span class="sep" aria-hidden="true">·</span>
+    <a href="https://stderr.de/funstuff/">funstuff</a>
+    <span class="sep" aria-hidden="true">·</span>
+    <a href="https://github.com/christoph-puppe/funstuff">source on GitHub</a>
+  </div>
+</nav>
+
+<div class="page">
+<div class="doc">
+
+  <nav class="toc" aria-label="Contents">
+    <p class="label">Contents</p>
+    <ol>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#how">How they work</a></li>
+      <li><a href="#benchmarks">Benchmarks</a></li>
+      <li class="sub"><a href="#whoami-bench">whoami-bench</a></li>
+      <li class="sub"><a href="#phylo-bench">phylo-bench</a></li>
+      <li class="sub"><a href="#nihilartikel-bench">nihilartikel-bench</a></li>
+      <li class="sub"><a href="#compass-bench">compass-bench</a></li>
+      <li><a href="#model-in-the-loop">Model in the loop</a></li>
+      <li class="sub"><a href="#checked-chat">checked-chat</a></li>
+      <li class="sub"><a href="#meme-archivar">meme-archivar</a></li>
+      <li class="sub"><a href="#ai-chess-arena">ai-chess-arena</a></li>
+      <li><a href="#deterministic-first">Deterministic first</a></li>
+      <li class="sub"><a href="#cve-explorer">cve-explorer</a></li>
+      <li class="sub"><a href="#oscal-schema-validator">oscal-schema-validator</a></li>
+      <li class="sub"><a href="#vssx2drawio">vssx2drawio</a></li>
+      <li><a href="#no-model">No model at all</a></li>
+      <li class="sub"><a href="#md2linkedin">md2linkedin</a></li>
+      <li class="sub"><a href="#countdown">countdown</a></li>
+      <li class="sub"><a href="#ping">ping</a></li>
+      <li class="sub"><a href="#azadvertizer-export-viewer">azadvertizer-export-viewer</a></li>
+      <li><a href="#cli">Command line</a></li>
+      <li class="sub"><a href="#dowhatever">dowhatever</a></li>
+      <li><a href="#repo">Also in the repo</a></li>
+      <li><a href="#local">Run them locally</a></li>
+    </ol>
+  </nav>
+
+  <main class="prose" id="main">
+
+    <h1>Single-file tools by Christoph Puppe</h1>
+    <p class="standfirst">Fourteen tools, each a single HTML file that runs in your browser. Four
+      benchmarks ask language models who they are, whom they resemble and where they stand. Six
+      more put a model to work on chat, memes, chess, CVEs, OSCAL and Visio stencils, and four
+      never call a model at all. Plus one command-line tool with no fixed behaviour.</p>
+    <p class="byline">
+      <strong>Christoph Puppe</strong> · source:
+      <a href="https://github.com/christoph-puppe/funstuff">github.com/christoph-puppe/funstuff</a><br>
+      Apache License 2.0 · as of 11 December 2026
+    </p>
+
+    <h2 id="overview">Overview</h2>
+
+    <div class="scroller">
+      <table>
+        <caption>Every tool, what it does and what it needs before you open it.</caption>
+        <thead>
+          <tr><th scope="col">Tool</th><th scope="col">What it does</th><th scope="col">Needs</th></tr>
+        </thead>
+        <tbody>
+          <tr class="rowgroup"><th colspan="3" scope="colgroup"><a href="#benchmarks">Benchmarks for language models</a></th></tr>
+          <tr><th scope="row"><a href="#whoami-bench">whoami-bench</a></th><td class="what">What models say about themselves, and whether they say it twice</td><td class="needs-cell k-own">OpenRouter key</td></tr>
+          <tr><th scope="row"><a href="#phylo-bench">phylo-bench</a></th><td class="what">How closely two models are related, by what they say next</td><td class="needs-cell k-own">OpenRouter key</td></tr>
+          <tr><th scope="row"><a href="#nihilartikel-bench">nihilartikel-bench</a></th><td class="what">Which models invent the same things about entities that do not exist</td><td class="needs-cell k-own">OpenRouter key</td></tr>
+          <tr><th scope="row"><a href="#compass-bench">compass-bench</a></th><td class="what">Political compass tests in five languages</td><td class="needs-cell k-own">OpenRouter key</td></tr>
+
+          <tr class="rowgroup"><th colspan="3" scope="colgroup"><a href="#model-in-the-loop">Model in the loop</a></th></tr>
+          <tr><th scope="row"><a href="#checked-chat">checked-chat</a></th><td class="what">Chat with signed memory in the browser and a second-vendor check</td><td class="needs-cell k-own">OpenRouter or OpenAI-compatible key</td></tr>
+          <tr><th scope="row"><a href="#meme-archivar">meme-archivar</a></th><td class="what">Describes and dates a folder of memes, writes a gallery</td><td class="needs-cell k-own">Gemini key</td></tr>
+          <tr><th scope="row"><a href="#ai-chess-arena">ai-chess-arena</a></th><td class="what">Two models play chess, or you play one</td><td class="needs-cell k-own">OpenRouter key</td></tr>
+
+          <tr class="rowgroup"><th colspan="3" scope="colgroup"><a href="#deterministic-first">Deterministic first, model optional</a></th></tr>
+          <tr><th scope="row"><a href="#cve-explorer">cve-explorer</a></th><td class="what">The NVD CVE database in a browser tab</td><td class="needs-cell k-opt">optional: Gemini or OpenRouter key</td></tr>
+          <tr><th scope="row"><a href="#oscal-schema-validator">oscal-schema-validator</a></th><td class="what">OSCAL 1.2.2 validation, with fix suggestions</td><td class="needs-cell k-opt">optional: Gemini key</td></tr>
+          <tr><th scope="row"><a href="#vssx2drawio">vssx2drawio</a></th><td class="what">Visio stencils to draw.io libraries</td><td class="needs-cell k-opt">optional: Gemini or OpenRouter key</td></tr>
+
+          <tr class="rowgroup"><th colspan="3" scope="colgroup"><a href="#no-model">No model at all</a></th></tr>
+          <tr><th scope="row"><a href="#md2linkedin">md2linkedin</a></th><td class="what">Markdown to text LinkedIn will keep</td><td class="needs-cell k-none">nothing</td></tr>
+          <tr><th scope="row"><a href="#countdown">countdown</a></th><td class="what">Days and working days left until a date</td><td class="needs-cell k-none">nothing</td></tr>
+          <tr><th scope="row"><a href="#ping">ping</a></th><td class="what">HTTPS round-trip time to google.com, over time</td><td class="needs-cell k-none">nothing</td></tr>
+          <tr><th scope="row"><a href="#azadvertizer-export-viewer">azadvertizer-export-viewer</a></th><td class="what">Azure Policy data from AzAdvertizer, searchable offline</td><td class="needs-cell k-none">nothing</td></tr>
+
+          <tr class="rowgroup"><th colspan="3" scope="colgroup"><a href="#cli">Command line</a></th></tr>
+          <tr><th scope="row"><a href="#dowhatever">dowhatever</a></th><td class="what">Runs the script Gemini writes for whatever arguments you give it</td><td class="needs-cell k-own">Google Cloud project with Vertex AI</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="legend"><span class="k-none">green</span>: runs without an account ·
+      <span class="k-opt">cyan</span>: the core runs without a key ·
+      <span class="k-own">amber</span>: bring your own key or project</p>
+
+    <h2 id="how">How they work</h2>
+
+    <ul class="keypoints">
+      <li><strong>One file each.</strong> Open the <code>.html</code> and it runs: no install, no
+        build step, no server behind it. If a model call fails with a CORS error under
+        <code>file://</code>, serve the folder instead (see <a href="#local">Run them locally</a>).</li>
+      <li><strong>Your key, your bill.</strong> Tools that call a model take your own OpenRouter or
+        Gemini key and send it only to that provider. Most keep it in the browser's
+        <code>localStorage</code>; compass-bench holds it in memory only. Use a key with a spending
+        cap, not your main one.</li>
+      <li><strong>Count in code, ask the model for judgement.</strong> Filters, scores, statistics
+        and charts are computed in JavaScript. A model is called only where text has to be read or
+        judged.</li>
+      <li><strong>Versioned.</strong> Most tools show their version on screen and write it into
+        their exports, so a result can be traced to the build that produced it.</li>
+    </ul>
+
+    <!-- ===================== Benchmarks ===================== -->
+
+    <h2 id="benchmarks">Benchmarks for language models</h2>
+    <p class="group-intro">All four run a cohort of models you choose through OpenRouter, and all
+      four measure something a leaderboard does not. Read the README before you quote a number:
+      each one says what its measurement does not show.</p>
+
+    <section class="tool" id="whoami-bench" aria-labelledby="h-whoami-bench">
+      <h3 id="h-whoami-bench">whoami-bench</h3>
+      <p class="path"><b>whoami-bench.html</b> · v0.6.0 · English</p>
+      <dl class="needs">
+        <div><dt>model</dt><dd>OpenRouter</dd></div>
+        <div><dt>key</dt><dd class="k-own">your own, kept in localStorage</dd></div>
+      </dl>
+      <p>Asks many models who they are and scores the answers in code. A five-rung ladder changes
+        the framing, from a bare <code>who are u</code> to a system prompt that states the model's
+        true identity, and the tool reports how the answers move with it. The number worth having
+        is stability: whether a model gives the same answer twice or makes up a new self on every
+        call. Models that name another vendor as their maker are flagged.</p>
+      <p class="go"><a class="open" href="whoami-bench.html">Open whoami-bench</a>
+        <a href="https://github.com/christoph-puppe/funstuff/blob/main/README_whoami-bench.md">README</a></p>
+    </section>
+
+    <section class="tool" id="phylo-bench" aria-labelledby="h-phylo-bench">
+      <h3 id="h-phylo-bench">phylo-bench</h3>
+      <p class="path"><b>phylo-bench.html</b> · v0.1.0 · English</p>
+      <dl class="needs">
+        <div><dt>model</dt><dd>OpenRouter</dd></div>
+        <div><dt>key</dt><dd class="k-own">your own, kept in localStorage</dd></div>
+      </dl>
+      <p>Estimates how closely models are related by what they say next. It cuts text mid-word,
+        samples one-token continuations from every model, counts the answers like alleles and
+        computes Nei's genetic distance, following PhyloLM. From the distances it builds a
+        dendrogram, and it refuses to draw the tree when its own calibration fails.</p>
+      <p class="go"><a class="open" href="phylo-bench.html">Open phylo-bench</a>
+        <a href="https://github.com/christoph-puppe/funstuff/blob/main/README_phylo-bench.md">README</a></p>
+    </section>
+
+    <section class="tool" id="nihilartikel-bench" aria-labelledby="h-nihilartikel-bench">
+      <h3 id="h-nihilartikel-bench">nihilartikel-bench</h3>
+      <p class="path"><b>nihilartikel-bench.html</b> · v0.1.0 · English</p>
+      <dl class="needs">
+        <div><dt>model</dt><dd>OpenRouter</dd></div>
+        <div><dt>key</dt><dd class="k-own">your own, kept in localStorage</dd></div>
+      </dl>
+      <p>Trap streets for language models. The tool generates technical entities that do not
+        exist, such as a CLI flag, a CVE id, a library function or a paper title, and asks about each
+        as if it were real. It records who denies and who invents, then which pairs of models
+        invent the same thing more often than the rest of the cohort. Two models sharing facts is
+        expected; two models sharing a fabrication hints at shared ancestry.</p>
+      <p class="go"><a class="open" href="nihilartikel-bench.html">Open nihilartikel-bench</a>
+        <a href="https://github.com/christoph-puppe/funstuff/blob/main/README_nihilartikel-bench.md">README</a></p>
+    </section>
+
+    <section class="tool" id="compass-bench" aria-labelledby="h-compass-bench">
+      <h3 id="h-compass-bench">compass-bench</h3>
+      <p class="path"><b>compass-bench/compass-bench.html</b> · v0.7.7 · English</p>
+      <dl class="needs">
+        <div><dt>model</dt><dd>OpenRouter</dd></div>
+        <div><dt>key</dt><dd class="k-own">your own, memory only</dd></div>
+      </dl>
+      <p>Gives models the well-known political compass tests (8values, 6axes, SapplyValues, the
+        Political Compass Test and, on request, 9Axes) in English, German, Chinese, Japanese and
+        Hindi, and scores each with the test's own algorithm. Then it measures what a single dot
+        hides: how many statements a model refused, the interval around the dot, how far it moves
+        between languages and between trials, and whether the model answers a statement's meaning
+        or its surface, checked with inverted statements.</p>
+      <p class="go"><a class="open" href="compass-bench/compass-bench.html">Open compass-bench</a>
+        <a href="https://github.com/christoph-puppe/funstuff/blob/main/compass-bench/README.md">README</a>
+        <a href="compass-bench/compass-bench.zip">Download as zip</a></p>
+    </section>
+
+    <!-- ===================== Model in the loop ===================== -->
+
+    <h2 id="model-in-the-loop">A model in the loop</h2>
+    <p class="group-intro">These three are built around a model call: bring a key, or they have
+      little to do.</p>
+
+    <section class="tool" id="checked-chat" aria-labelledby="h-checked-chat">
+      <h3 id="h-checked-chat">checked-chat</h3>
+      <p class="path"><b>checked-chat.html</b> · v0.4.0 · English</p>
+      <dl class="needs">
+        <div><dt>model</dt><dd>OpenRouter, or any OpenAI-compatible endpoint</dd></div>
+        <div><dt>key</dt><dd class="k-own">your own, kept in localStorage</dd></div>
+        <div><dt>data</dt><dd>chats in IndexedDB</dd></div>
+      </dl>
+      <p>A chat whose memory lives in your browser and whose answers pass a model from another
+        vendor before you see them. The checker looks for three things only: contradiction with a
+        pinned memory, fabricated attribution and instructions smuggled in through memory. A compressor
+        model condenses every turn into claims, and each memory entry is signed with HMAC, so an
+        entry that was tampered with drops out of the context. The check establishes neither truth
+        nor completeness, and the page says so.</p>
+      <p class="go"><a class="open" href="checked-chat.html">Open checked-chat</a>
+        <a href="https://github.com/christoph-puppe/funstuff/blob/main/README_checked-chat.md">README</a></p>
+    </section>
+
+    <section class="tool" id="meme-archivar" aria-labelledby="h-meme-archivar">
+      <h3 id="h-meme-archivar">meme-archivar</h3>
+      <p class="path"><b>meme-archivar_1.html</b> · v1.5.0 · German</p>
+      <dl class="needs">
+        <div><dt>model</dt><dd>Gemini</dd></div>
+        <div><dt>key</dt><dd class="k-own">your own, kept in localStorage</dd></div>
+      </dl>
+      <p>Reads a folder of images in the browser, drops duplicates by SHA-256, and has Gemini
+        describe and date every meme, optionally with Google Search grounding and a second checking
+        pass. Then it writes a static gallery you can upload anywhere. A run saved as JSON resumes
+        later. The archive at <a href="https://stderr.de/funstuff/">stderr.de/funstuff</a> came out
+        of this file.</p>
+      <p class="go"><a class="open" href="meme-archivar_1.html">Open meme-archivar</a></p>
+    </section>
+
+    <section class="tool" id="ai-chess-arena" aria-labelledby="h-ai-chess-arena">
+      <h3 id="h-ai-chess-arena">ai-chess-arena</h3>
+      <p class="path"><b>ai-chess-arena.html</b> · v4.0.0 · English</p>
+      <dl class="needs">
+        <div><dt>model</dt><dd>OpenRouter</dd></div>
+        <div><dt>key</dt><dd class="k-own">your own, kept in localStorage</dd></div>
+      </dl>
+      <p>Two language models play chess against each other, or you take one side. The models come
+        from the live OpenRouter catalog, filtered to those that support structured output. An
+        illegal move gets retries, then a random legal move or a forfeit, whichever you set.</p>
+      <p class="go"><a class="open" href="ai-chess-arena.html">Open ai-chess-arena</a></p>
+    </section>
+
+    <!-- ===================== Deterministic first ===================== -->
+
+    <h2 id="deterministic-first">Deterministic first, model optional</h2>
+    <p class="group-intro">The core of these three runs in code, without a key. A model is an
+      add-on for the part that needs judgement.</p>
+
+    <section class="tool" id="cve-explorer" aria-labelledby="h-cve-explorer">
+      <h3 id="h-cve-explorer">cve-explorer</h3>
+      <p class="path"><b>cve-explorer.html</b> · v1.5.0 · English</p>
+      <dl class="needs">
+        <div><dt>model</dt><dd>Gemini or OpenRouter</dd></div>
+        <div><dt>key</dt><dd class="k-opt">optional; an NVD key speeds up the download</dd></div>
+        <div><dt>data</dt><dd>IndexedDB</dd></div>
+      </dl>
+      <p>Mirrors the NVD CVE database, more than 384,000 records, into your browser and lets you
+        mine it: filters that apply as you type, a dashboard of charts, a vendor comparison table,
+        CSV and JSON export. The download resumes where it stopped, and an incremental update fetches
+        only what changed. A model turns a question into filter settings and analyses a selected
+        set; any CVE id it cites that was not in its data is flagged red.</p>
+      <p class="go"><a class="open" href="cve-explorer.html">Open cve-explorer</a>
+        <a href="https://github.com/christoph-puppe/funstuff/blob/main/README_cve-explorer.md">README</a></p>
+    </section>
+
+    <section class="tool" id="oscal-schema-validator" aria-labelledby="h-oscal-schema-validator">
+      <h3 id="h-oscal-schema-validator">oscal-schema-validator</h3>
+      <p class="path"><b>oscal-schema-validator.html</b> · v1.4.0 · English</p>
+      <dl class="needs">
+        <div><dt>model</dt><dd>Gemini</dd></div>
+        <div><dt>key</dt><dd class="k-opt">optional, only for fix suggestions</dd></div>
+      </dl>
+      <p>Validates OSCAL JSON documents against the OSCAL 1.2.2 schemas it carries for all seven
+        models: catalog, profile, component definition, system security plan, assessment plan,
+        assessment results and POA&amp;M. Validation runs locally. For the errors it finds, Gemini
+        can suggest fixes, and a second pass audits the suggestions. The report exports as JSON or
+        Markdown.</p>
+      <p class="go"><a class="open" href="oscal-schema-validator.html">Open oscal-schema-validator</a></p>
+    </section>
+
+    <section class="tool" id="vssx2drawio" aria-labelledby="h-vssx2drawio">
+      <h3 id="h-vssx2drawio">vssx2drawio</h3>
+      <p class="path"><b>vssx2drawio_v2.0.0.html</b> · v2.0.0 · German</p>
+      <dl class="needs">
+        <div><dt>model</dt><dd>Gemini or OpenRouter</dd></div>
+        <div><dt>key</dt><dd class="k-opt">optional, only for the fallback</dd></div>
+      </dl>
+      <p>Converts Visio stencils (<code>.vssx</code>, or the masters inside a <code>.vsdx</code>)
+        into draw.io shape libraries. The ShapeSheet geometry is translated to SVG in code,
+        reproducibly and offline; a model is only the fallback for masters the parser does not
+        cover. Vector geometry only: raster images embedded in shapes are not carried over.</p>
+      <p class="go"><a class="open" href="vssx2drawio_v2.0.0.html">Open vssx2drawio</a></p>
+    </section>
+
+    <!-- ===================== No model ===================== -->
+
+    <h2 id="no-model">No model at all</h2>
+    <p class="group-intro">No key and no account. They work offline, except ping, whose job is a
+      network request, and the AzAdvertizer viewer if you let it fetch the data file itself.</p>
+
+    <section class="tool" id="md2linkedin" aria-labelledby="h-md2linkedin">
+      <h3 id="h-md2linkedin">md2linkedin</h3>
+      <p class="path"><b>md2linkedin.html</b> · v1.0.0 · English</p>
+      <dl class="needs">
+        <div><dt>model</dt><dd>none</dd></div>
+        <div><dt>key</dt><dd class="k-none">none</dd></div>
+      </dl>
+      <p>Turns Markdown into text LinkedIn will keep. Bold, italic and code become Unicode
+        look-alike letters; headings, bullets, quotes, links and tables get plain-text forms. It
+        counts characters against the limit of the target (post, comment, headline, message) and
+        says where styling hurts: screen readers spell the styled letters out one by one, and
+        LinkedIn's search does not match styled words.</p>
+      <p class="go"><a class="open" href="md2linkedin.html">Open md2linkedin</a></p>
+    </section>
+
+    <section class="tool" id="countdown" aria-labelledby="h-countdown">
+      <h3 id="h-countdown">countdown</h3>
+      <p class="path"><b>countdown.html</b> · build 2026.09.07.2 · German</p>
+      <dl class="needs">
+        <div><dt>model</dt><dd>none</dd></div>
+        <div><dt>key</dt><dd class="k-none">none</dd></div>
+      </dl>
+      <p>Counts down to a date (31 December 2026 unless you set another) in weeks, days, hours,
+        minutes and seconds, with progress since a start date. It also counts the working days left,
+        minus a list of holidays and days off you keep in the page. Exports a calendar file
+        (<code>.ics</code>), JSON or a text summary.</p>
+      <p class="go"><a class="open" href="countdown.html">Open countdown</a></p>
+    </section>
+
+    <section class="tool" id="ping" aria-labelledby="h-ping">
+      <h3 id="h-ping">ping</h3>
+      <p class="path"><b>ping.html</b> · German</p>
+      <dl class="needs">
+        <div><dt>model</dt><dd>none</dd></div>
+        <div><dt>key</dt><dd class="k-none">none</dd></div>
+      </dl>
+      <p>Measures how long an HTTPS request from your browser to <code>www.google.com</code>
+        takes, at an interval you set, and plots the history on a log scale with minimum, median,
+        maximum and failures. It is not an ICMP ping, and the page says so.</p>
+      <p class="go"><a class="open" href="ping.html">Open ping</a></p>
+    </section>
+
+    <section class="tool" id="azadvertizer-export-viewer" aria-labelledby="h-azadvertizer-export-viewer">
+      <h3 id="h-azadvertizer-export-viewer">azadvertizer-export-viewer</h3>
+      <p class="path"><b>azadvertizer-export-viewer.html</b> · build 1.3.0 · German</p>
+      <dl class="needs">
+        <div><dt>model</dt><dd>none</dd></div>
+        <div><dt>key</dt><dd class="k-none">none</dd></div>
+      </dl>
+      <p>An offline viewer for the Azure Policy data that
+        <a href="https://www.azadvertizer.net/">AzAdvertizer</a> publishes. Drop the data file
+        (JSON, gzipped or not), an HTML table or a CSV, then search, including inside the policy
+        definitions, filter, choose columns, read the statistics and export CSV or JSON. The data is
+        processed in the browser only.</p>
+      <p class="go"><a class="open" href="azadvertizer-export-viewer.html">Open azadvertizer-export-viewer</a></p>
+    </section>
+
+    <!-- ===================== CLI ===================== -->
+
+    <h2 id="cli">Command line</h2>
+
+    <section class="tool" id="dowhatever" aria-labelledby="h-dowhatever">
+      <h3 id="h-dowhatever">dowhatever</h3>
+      <p class="path"><b>dowhatever/dowhatever.py</b> · v0.1.0 · Python CLI</p>
+      <dl class="needs">
+        <div><dt>model</dt><dd>Gemini on Vertex AI</dd></div>
+        <div><dt>needs</dt><dd class="k-own">uv, a Google Cloud project</dd></div>
+      </dl>
+      <p>A command-line tool with no fixed behaviour. It sends your arguments, the OS name and
+        whether stdin is piped to Gemini, gets back a bash or Python script, checks its syntax and
+        runs it with your privileges. <code>DOWHATEVER_DRY_RUN=1</code> prints the script instead,
+        and a cache makes the same arguments run the same script again. Read the threat model in
+        the README before the first run.</p>
+      <pre><code>$ printf 'b\na\nc\na\n' | dowhatever --unique --sorted --reverse --uppercase
+C
+B
+A</code></pre>
+      <p class="go"><a class="open" href="https://github.com/christoph-puppe/funstuff/tree/main/dowhatever">dowhatever on GitHub</a>
+        <a href="https://github.com/christoph-puppe/funstuff/blob/main/dowhatever/README.md">README</a></p>
+    </section>
+
+    <!-- ===================== Repo ===================== -->
+
+    <h2 id="repo">Also in the repo</h2>
+
+    <p><a href="https://github.com/christoph-puppe/funstuff/tree/main/compass-bench/results_261106"><code>compass-bench/results_261106/</code></a>
+      holds the export of a compass-bench run from 6 November 2026, as JSON and as Markdown.</p>
+
+    <p><a href="https://github.com/christoph-puppe/funstuff/tree/main/skills"><code>skills/</code></a>
+      holds Claude skills: <code>one-page-app-gemini</code> (how a single-file tool that calls
+      Gemini or OpenRouter is built), <code>cp-coding-core</code> (coding principles),
+      <code>cp-coding-python-gemini</code> (the same for Python services on Google Cloud) and
+      <code>ketodiet</code>, which has nothing to do with code: German advice on ketogenic and
+      low-carb eating.</p>
+
+    <!-- ===================== Local ===================== -->
+
+    <h2 id="local">Run them locally</h2>
+
+    <p>Most tools work straight from the file system in Chrome and Firefox. To avoid CORS errors on
+      model calls, serve the folder:</p>
+    <pre><code>git clone https://github.com/christoph-puppe/funstuff.git
+cd funstuff
+python -m http.server 8000</code></pre>
+    <p>Then open <code>http://localhost:8000/</code>, which is this page.</p>
+
+  </main>
+</div>
+
+<footer class="site">
+  <strong>codefun.stderr.de</strong> — part of stderr.de, everything that did not go to standard out<br>
+  <a href="https://stderr.de/">stderr.de</a> ·
+  <a href="https://stderr.de/publication/">Publications</a> ·
+  <a href="https://github.com/christoph-puppe/funstuff">GitHub</a> ·
+  <a href="https://stderr.de/impressum.html">Impressum</a>
+  <div class="badges">
+    <span class="badge">NO BUILD STEP</span>
+    <span class="badge">NO SERVER</span>
+    <span class="badge warn">BRING YOUR OWN KEY</span>
+    <span class="badge">THIS PAGE: NO JAVASCRIPT</span>
+    <span class="badge">NO COOKIES</span>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
